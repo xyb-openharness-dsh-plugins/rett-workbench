@@ -22,25 +22,37 @@
 - **反向对照**（证明没改瞎）：临时 fixture「有『新建档案』入口、无后端路由/建表」→ 门禁 `exit 1`；「有 `trialMatch(` 后端、无四段/裁剪证据」→ `exit 1`。
 - **回填**：修复已同步进本项目 `scripts/check-*.mjs`，并回提脚手架仓（见 PR，附 LESSONS 条目）。
 
-## M1 调研（进行中由调研子任务产出）
+## M1 调研
 
 | 交付物 | 证据 | 状态 |
 |---|---|---|
-| `docs/USER-RESEARCH.md` | 待回填（含证据分层、缺口清单、"0 访谈"声明） | 🔵 |
-| `docs/BRIEF.md` | 待回填 | 🔵 |
-| `docs/SCENARIOS.md` | 待回填（6–10 条触发→动作→产物） | 🔵 |
-| `docs/DIFF-MATRIX.md` | 待回填（≥3 条场景→功能→验收） | 🔵 |
-| `research/PRIMER-DRAFT.md` | 待回填（36 号四段 + 来源） | 🔵 |
-| `research/SOURCES-LEDGER.md` | 待回填（S 编号 → 来源三要素） | 🔵 |
+| `docs/USER-RESEARCH.md` | 19441 bytes：L1–L5 证据分层（官方目录/指南 → 综述 → 病友组织 → 媒体 → 论坛未取得）、F1–F9 发现、N1–N12 需求编号、10 条缺口 | ✅ |
+| `docs/BRIEF.md` | 9920 bytes：两类主体差异、S2→S1→S3 一期闭环、5 条"算成功"+5 条"像成功但不算"、**0 访谈**声明 | ✅ |
+| `docs/SCENARIOS.md` | 17343 bytes：9 个场景（触发→动作→产物）+ 角色标注 + 覆盖矩阵 + 未选原因 | ✅ |
+| `docs/DIFF-MATRIX.md` | 16170 bytes：D1–D7，每条「场景 S → 功能 F → 验收 A」，含"换名复用会长什么样"反例 | ✅ |
+| `research/PRIMER-DRAFT.md` | 14557 bytes：36 号四段内容底稿，每段带来源行，趋势段只写带日期/版本号的事实 | ✅ |
+| `research/SOURCES-LEDGER.md` | 19738 bytes：S01–S29（原件 20 / 未取得 9 / 官方一手 7）+ G-01…G-10 缺口与引用纪律 | ✅ |
 
-## M2 HTML 原型（进行中由原型子任务产出）
+> 关键如实标注：**0 访谈、0 医学核对**；《86 个罕见病病种诊疗指南（2025 年版）》第 72 章 **未取得原件（据二次来源）**；RTT 列入《第二批罕见病目录》**序号 72**；ICD-11 **LD90.4 未取得 WHO 原件（据镜像页 + Orphanet 交叉）**；产品内**不出现任何中国流行病学数字**。
+
+## M2 HTML 原型
 
 | 交付物 | 证据 | 状态 |
 |---|---|---|
-| `prototypes/v0.1/index.html` | 待回填（file:// 可开、零外部依赖、5 页签、两套档案） | 🔵 |
-| `prototypes/v0.1/demo-data.js` | 已生成 22892 bytes（2026-11-25 14:41）；内容待集成复核 | 🔵 |
-| `prototypes/v0.1/primer-data.js` | 待回填 | 🔵 |
-| `docs/PROTOTYPE-REVIEW.md` | 待回填（含 **G2 未签**） | 🔵 |
+| `prototypes/v0.1/index.html` | 116917 bytes / 1990 行；单文件（内联 CSS/JS）；`import=0`、`fetch=0`、`http=0`（全文连 `http` 字样都没有） | ✅ |
+| `prototypes/v0.1/demo-data.js` | 23326 bytes；`window.RETT_DEMO`：档案 A 刚确诊（10 观察 / 3 事件 / 1 用药）、档案 B 长期随访（36 / 40 / 3），切换整页联动 | ✅ |
+| `prototypes/v0.1/primer-data.js` | 18254 bytes；四段 + `sources`（kind/url/secondaryUrl/entry）+ L13 固定出口并进 `points` | ✅ |
+| `docs/PROTOTYPE-REVIEW.md` | 26099 bytes：路径/版本/摘要、逐条"怎么验的"自检表、**G2 未签**、4 条偏离、未验证 12 条、待拍板 10 条 | ✅ |
+| 结构门禁 | `node scripts/check-primer-links.mjs` → PASS（含 L8 二次来源可点、L13 固定出口、L9 入口页不冒充原件） | ✅ |
+| 项目检查链 | `npm run check` → **exit 0**（7 条 SKIP 各带原因） | ✅ |
+| 闭环审计 | `npm run audit:loop` → **15 pass / 6 skip / 0 fail（21 条）** | ✅ |
+
+### 浏览器层证据（子任务实做，非推断）
+
+- **环境**：本机 Chrome（`--headless=new` + CDP），对 `file://` 直接打开的原型跑 44 条断言 → `SUMMARY pass=44 fail=0 total=44`；DOM dump 135,896 bytes（说明 JS 已执行，不是静态壳）。
+- **关键实测**：指标卡翻面 `276.0 → 276.0`（固定高度）且内层 `matrix3d(...)`；`history.length 1 → 2` 且 Esc 一次退一层；关闭后 `activeElement = BUTTON`（焦点回触发元素）；四段标题顺序 ✔；来源行右边界三行同为 `1286`（未溢出）；路径 `getBBox().height` 两行同为 `184`；关泳道前后 `path[d]` 完全相同（说明泳道不影响曲线）；减少动效下 `stroke-dashoffset=0px / dasharray=none`；单点序列 `cobb{dots:1, path:0}`（单点不连线）；切换档案 36.4kg → 12.9kg 且翻面状态清零。
+- **两档宽度实测**（CDP `Emulation.setDeviceMetricsOverride`）：390 → `scrollWidth=390=clientWidth`，events / growth / care 三页签均 390；1440 → `1425=1425`（差 15px 为滚动条）。图表横向滚动只发生在 `.chart-wrap` 内。
+- **仍属推断**：DSH Desktop 的 customFrame iframe（业务区约占窗口 60%–75%）那一档未量过 —— 本机未装 Desktop。
 
 ## 闸口状态
 
