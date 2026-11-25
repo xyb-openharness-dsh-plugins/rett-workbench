@@ -1,0 +1,17 @@
+{
+  "packageName": "@xyb-community/rett-workbench",
+  "title": "Rett 综合征患者与照护者工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/rett-workbench",
+  "description": "Rett 综合征（RTT）患者与照护者的本机优先工作台：MECP2 基因型-表型档案、癫痫发作与呼吸事件、手功能与康复训练、营养与脊柱侧弯随访、就诊准备",
+  "slug": "rett-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "Rett 综合征患儿家长（代记主体）与成年患者照护者",
+  "scenario": "日常记录癫痫发作、呼吸暂停与手功能变化，复诊前整理成给医生看的一页",
+  "coreFlow": [
+    "打开看板确认今天要记的事",
+    "记录一次发作或康复训练",
+    "复诊前查看整理结果"
+  ],
+  "completion": "复诊时能一页说清近三个月的变化与用药"
+}

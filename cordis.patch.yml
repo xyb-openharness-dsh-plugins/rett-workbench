@@ -1,0 +1,3 @@
+- insert:
+    - id: rett-workbench-main
+      name: "@xyb-community/rett-workbench"
