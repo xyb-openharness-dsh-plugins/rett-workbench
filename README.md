@@ -1,11 +1,19 @@
-# Rett 综合征患者与照护者工作台
+# 小蕾宝 RettPal · Rett 综合征（RTT）患者与照护者工作台
 
-Rett 综合征（RTT）患者与照护者的本机优先工作台：MECP2 基因型-表型档案、癫痫发作与呼吸事件、手功能与康复训练、营养与脊柱侧弯随访、就诊准备
+> 罕见病 R3 #72 · Issue #126 续建 ｜ `API_PREFIX = 'rett'` ｜ `PLUGIN_ID = 'rett-main'` ｜ `DB_FILE = 'rett_workbench.sqlite'`
 
-**当前阶段（2026-11-25）**：已交付 M0–M2 —— 调研文档、G1 草案、**单文件可交互 HTML 原型** [`prototypes/v0.1/index.html`](prototypes/v0.1/index.html)。**G1 / G2 / G3 三道闸口均 ☐ 未签**，因此**尚未实现真实业务**（按规范，原型未确认不写业务实现）。
-本工作台的场景与文案来自**公开来源**：**0 访谈、0 医学核对**（如实声明，见 [USER-RESEARCH](docs/USER-RESEARCH.md) / [SOURCES-LEDGER](research/SOURCES-LEDGER.md)）。品牌名「小蕾宝 RettPal」为**占位名，待追认**。
+Rett 综合征（Rett syndrome，RTT；OMIM #312750；《第二批罕见病目录》序号 72）患儿家长（代记主体）与成年患者照护者的本机优先工作台。品牌名称正式追认为**小蕾宝 RettPal**。坚持**家长代记视角（Caregiver-Proxy）**与**只记录事实、不替代医生判断**的三层信息边界（保留既有 G1 草案 `docs/BRIEF.md`、`docs/SPEC.md`、`docs/DIFF-MATRIX.md` 与 `prototypes/v0.1/` 原型精华），覆盖：
 
-初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，场景见 [SCENARIOS](docs/SCENARIOS.md)，差异化见 [DIFF-MATRIX](docs/DIFF-MATRIX.md)，任务见 [TASKS](docs/TASKS.md)，证据见 [MILESTONE-EVIDENCE](docs/MILESTONE-EVIDENCE.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+- **MECP2 基因 Xq28 突变与四期演进档案**：原样抄录 *MECP2*（Xq28）外显子位点、c.DNA/p.蛋白变异（如 `p.Thr158Met`、`p.Arg255*` 等）、亲代验证及医生病历记载的 Hagberg 四期演进描述（第 I 期早期停滞 → 第 II 期快速退行 → 第 III 期假稳定期 → 第 IV 期晚期运动功能退变），绝不按年龄自动推断分期或预测预后；
+- **手部刻板搓手/绞手与目的性手功能保留两栏分列**：将「有目的性手部使用」（抓握餐具、拍按开关、肘部夹板辅助训练）与「手部刻板动作」（中线洗手式搓手、绞手、拍手、放口咬手及每日累计分钟数）分列追踪，不合成单一手功能总分；
+- **清醒期屏气/过度换气与 QTc 心电监测**：将清醒期自主神经呼吸节律异常（屏气、过度换气、吞气腹胀、叹气样深呼吸）与癫痫发作严格分轨设表，绝不合并为「异常发作总数」；心电图随访原样抄录 QT/QTc 间期（ms）与报告结论原句，不生成禁药黑名单；
+- **曲非奈肽（Trofinetide / Daybue）口服液/粉末剂型与腹泻/体重耐受**：照处方记录曲非奈肽按体重分档给药依从率，并置呈现每日排便次数、稀便/便秘性状、缓泻剂调整记录与近 30 天体重变化百分率，不给加减量或停药建议；
+- **眼动仪 AAC 沟通与视线停留时长（Dwell Time）**：记录非口语「Rett 凝视」、低技术选择板及红外眼动仪 AAC 每日有效表达次数、目标视线停留秒数与表达意图原文，强制区分 `patient`（患者本人表达）/ `caregiver_proxy`（照护者转述）/ `device`（眼动设备记录）三类来源；
+- **共患癫痫、脊柱侧弯 Cobb 角与胃造瘘（PEG）营养**：记录临床癫痫样发作与 V-EEG 脑电报告、绑定体位与测量方法可比组的脊柱全长正位 X 光 Cobb 角（°）与 TLSO 支具佩戴时长、25-OH 维生素 D，以及经皮内镜胃造瘘（PEG）夜间/日间肠内营养热卡与身高/体重/头围生长曲线。
+
+本工作台的场景与医学背景来自**公开权威来源**：**0 访谈、0 医学核对**（如实声明，见 [USER-RESEARCH](docs/USER-RESEARCH.md) / [SOURCES-LEDGER](research/SOURCES-LEDGER.md)）。
+
+初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。开发计划见 [DEV-PLAN](docs/DEV-PLAN.md)，需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，数据模型见 [SCHEMA](docs/SCHEMA.md)，场景见 [SCENARIOS](docs/SCENARIOS.md)，差异化见 [DIFF-MATRIX](docs/DIFF-MATRIX.md)，任务见 [TASKS](docs/TASKS.md)，证据见 [MILESTONE-EVIDENCE](docs/MILESTONE-EVIDENCE.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
 
 ## 疾病概要
 
@@ -35,8 +43,8 @@ Rett 综合征（Rett syndrome，RTT；OMIM 312750）是一种以发育倒退为
 
 - 一个 DSH 工作台注册、认证的健康接口、版本展示与标准/大字切换。
 - 已明确选择布局：business-first。business-first 使用 customFrame；模板不创建会话或复制聊天。需要 AI 协助时按官方合同接入原生 conversation 和会话管理。
-- **HTML 交互原型 v0.1（演示态，G2 未签）**：5 个页签（癫痫与呼吸事件 / 手功能与康复训练 / 营养与生长脊柱 / 用药与复诊准备 / 疾病概要）、两套演示档案 A/B、指标卡 3D 翻面、一图秀、整页疾病概要、全局设置（主题/大字/减少动效）。**全部数据为虚构演示**（`prototypes/v0.1/demo-data.js`），不接数据库、不发网络请求。
-- 无业务数据库、无真实患者数据、无真实密钥；所有业务页按确认 spec 逐项实现（**待 G2 签认**）。
+- **HTML 交互原型 v0.1（G1/G2 遗产完整保留）**：[`prototypes/v0.1/index.html`](prototypes/v0.1/index.html) 5 个页签（癫痫与呼吸事件 / 手功能与康复训练 / 营养与生长脊柱 / 用药与复诊准备 / 疾病概要）、两套演示档案 A/B、指标卡 3D 翻面、一图秀、整页疾病概要、全局设置（主题/大字/减少动效）。
+- **生产级工作台架构（M3–M7 续建落地，见 [DEV-PLAN](docs/DEV-PLAN.md)）**：25 张 SQLite 表（0 主观判断列）、9 大指标分组共 28 项指标（含 `HAND_STEREOTYPY_FUNCTION_GRADE`、`AUTONOMIC_BREATHING_SPELL_GRADE`、`AAC_EYE_GAZE_COMM_GRADE` 3 项离散散点 `chartMode: 'dots'`），内置双患儿家长代记 Demo 画像：**林小蕾**（3 岁 8 个月 · `MECP2 c.473C>T (p.Thr158Met)` · II→III 期过渡 · 曲非奈肽起始与眼动仪 AAC 建立）与 **赵小婉**（14 岁 6 个月 · `MECP2 c.763C>T (p.Arg255*)` · IV 期长期随访 · 共患癫痫、脊柱侧弯 Cobb 39° 与夜间胃造瘘 PEG 营养补充）。
 
 ## 开发与本地验收
 
@@ -45,6 +53,7 @@ Rett 综合征（Rett syndrome，RTT；OMIM 312750）是一种以发育倒退为
 ```bash
 npm install
 npm run check
+npm test
 npm run pack:check
 npm pack
 ```

@@ -21,7 +21,7 @@
  * ------------------------------------------------------------------
  */
 window.DISEASE_PRIMER = {
-  brand: '小蕾宝 RettPal（暂定名）',
+  brand: '小蕾宝 RettPal',
   name: 'Rett 综合征',
   en: 'Rett syndrome（RTT，OMIM #312750）',
   updated: '2026-11-20',

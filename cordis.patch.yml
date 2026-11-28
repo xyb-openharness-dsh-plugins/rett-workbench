@@ -1,3 +1,5 @@
 - insert:
-    - id: rett-workbench-main
+    - id: rett-main
       name: "@xyb-community/rett-workbench"
+      config:
+        root: !!js dshHomePath('rett')
